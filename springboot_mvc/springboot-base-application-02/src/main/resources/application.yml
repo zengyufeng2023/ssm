@@ -1,0 +1,12 @@
+zyf:
+  user:
+    gfs:
+      - a
+      - b
+      - c
+
+spring:
+  profiles:
+    #激活外部的配置application-test / application-dev
+    #外部配置的key和lapplication key重复外部的覆盖内部!!
+    active: test,dev

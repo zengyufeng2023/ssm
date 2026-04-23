@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="spring_helloworld" />
+        <module name="mybatis_resultMap" />
+        <module name="mybatis_helloworld" />
+        <module name="springmvc_helloworld" />
+        <module name="spring_transaction" />
+        <module name="mybatis_paramer" />
+        <module name="mybatis_mbg" />
+        <module name="spring_proxy" />
+        <module name="mybatis_dynamicSQL" />
+        <module name="mybatis_cache" />
+        <module name="spring_ioc_xml" />
+        <module name="spring_ioc_annotation" />
+        <module name="spring_aop" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="mybatis_connection_mysql_test" target="17" />
+      <module name="spring_mvc_helloworld" target="17" />
+      <module name="springmvc_helloworld11" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="spring_aop" options="-parameters" />
+      <module name="spring_ioc_annotation" options="-parameters" />
+      <module name="spring_ioc_xml" options="-parameters" />
+    </option>
+  </component>
+</project>

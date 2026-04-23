@@ -1,0 +1,22 @@
+# 连接池配置
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      url: jdbc:mysql:///day01
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  type-aliases-package: com.guet.pojo
+  global-config:
+    db-config:
+      id-type: auto #全局将主键设置为自增长策略
+    #global-config:
+    #db-config:
+      #table-prefix: t_
+      #logic-delete-field: deleted #逻辑删除属性
+      logic-not-delete-value: 0
+      logic-delete-value: 1

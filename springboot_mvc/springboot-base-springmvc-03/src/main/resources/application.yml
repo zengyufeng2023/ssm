@@ -1,0 +1,10 @@
+#springmvc相关的veb配置 server key
+server:
+  port: 80
+  servlet:
+    context-path: /boot #项目根路径
+spring:
+  web:
+    resources:
+      static-locations: classpath:/webapp #配置静态资源文件夹
+      #玩不访问静态资源文件夹，不需要写静态资源文件夹

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+    <bean id="studentOne" class="com.guet.spring.pojo.Student"></bean>
+
+    <bean id="studentTwo" class="com.guet.spring.pojo.Student">
+        <!--
+        property：通过成员变量的set方法进行赋值
+        name：设置需要赋值的属性名（和set方法有关）
+        value：设置为属性所赋的值
+        -->
+        <property name="sid" value="1001"/>
+        <property name="sname" value="张三"/>
+        <property name="age" value="23"/>
+        <property name="gender" value="男"/>
+    </bean>
+
+    <bean id="studentThree" class="com.guet.spring.pojo.Student">
+        <constructor-arg value="1002"/>
+        <constructor-arg value="李四"/>
+        <constructor-arg value="男"/>
+        <constructor-arg value="24" name="age"/>
+    </bean>
+
+    <bean id="studentFour" class="com.guet.spring.pojo.Student">
+        <property name="sid" value="1003"/>
+        <!--<property name="sname" value="&lt;王五&gt;"/>-->
+        <!--
+        < : &lt;
+        >: &gt;
+        CDATA节其中的内容会原样解析<![ CDATA[...]]>
+        CDATA节是xml中一个特殊的标签，因此不能写在一个属性中
+        -->
+        <property name="sname">
+            <value><![CDATA[<王五>]]></value>
+        </property>
+        <property name="gender" value="男"/>
+    </bean>
+
+    <bean id="studentFive" class="com.guet.spring.pojo.Student">
+        <property name="sid" value="1004"></property>
+        <property name="sname" value="赵六"></property>
+        <property name="age" value="26"></property>
+        <property name="gender" value="男"></property>
+        <!--ref：引用ioc容器中某个bean的id-->
+        <!--<property name="clazz" ref="clazzOne"></property>-->
+        <!--级联的方式，要保证提前为clazz属性赋值或者实例化-->
+        <!-- <property name="clazz.cid" value="2222"></property>
+         <property name="clazz.cname" value="远大携程班"></property>-->
+        <property name="clazz">
+            <!--内部bean，只能在当前bean的内部使用，不能直接通过IOC容器获取-->
+            <bean id="clazzInner" class="com.guet.spring.pojo.Clazz">
+                <property name="cid" value="2222"></property>
+                <property name="cname" value="远大携程班"></property>
+            </bean>
+        </property>
+        <property name="hobby">
+            <array>
+                <value>抽烟</value>
+                <value>喝酒</value>
+                <value>熬夜</value>
+            </array>
+        </property>
+        <property name="teacherMap" ref="teacherMap"></property>
+        <!--<property name="teacherMap">
+            <map>
+                <entry key="1004" value-ref="teacherOne"></entry>
+                <entry key="1005" value-ref="teacherTwo"></entry>
+            </map>
+        </property>-->
+    </bean>
+
+    <bean id="clazzOne" class="com.guet.spring.pojo.Clazz">
+        <property name="cid" value="111"></property>
+        <property name="cname" value="最强王者班"></property>
+        <property name="students" ref="studentList"></property>
+        <!--<property name="students" >
+            <list>
+                <ref bean="studentOne"></ref>
+                <ref bean="studentTwo"></ref>
+                <ref bean="studentThree"></ref>
+            </list>
+        </property>-->
+    </bean>
+
+    <bean id="teacherOne" class="com.guet.spring.pojo.Teacher">
+        <property name="tid" value="1004"></property>
+        <property name="tname" value="王五"></property>
+    </bean>
+
+    <bean id="teacherTwo" class="com.guet.spring.pojo.Teacher">
+        <property name="tid" value="1005"></property>
+        <property name="tname" value="赵六"></property>
+    </bean>
+
+    <!--配置一个集合的bean，需要使用utils约束-->
+    <util:list id="studentList">
+        <ref bean="studentOne"></ref>
+        <ref bean="studentTwo"></ref>
+        <ref bean="studentThree"></ref>
+    </util:list>
+
+    <util:map id="teacherMap">
+        <entry key="1004" value-ref="teacherOne"></entry>
+        <entry key="1005" value-ref="teacherTwo"></entry>
+    </util:map>
+
+    <bean id="studentSix" class="com.guet.spring.pojo.Student" p:sid="1006" p:sname="小明"
+          p:teacherMap-ref="teacherMap"></bean>
+
+</beans>
